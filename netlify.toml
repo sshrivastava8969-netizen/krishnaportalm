@@ -1,0 +1,14 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "echo Building Krishna Enterprise Portal"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["express", "@netlify/database"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

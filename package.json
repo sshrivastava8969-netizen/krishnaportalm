@@ -4,13 +4,16 @@
   "description": "Krishna Enterprise - Appliance Service Center Management Portal",
   "main": "local.js",
   "scripts": {
-    "start": "node --no-warnings local.js"
+    "start": "node --no-warnings local.js",
+    "migrate:netlify": "node --no-warnings scripts/migrate-local-to-netlify.js"
   },
   "dependencies": {
     "@libsql/client": "^0.15.0",
+    "@netlify/database": "^2.0.5",
     "chart.js": "^4.4.7",
     "exceljs": "^4.4.0",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "serverless-http": "^4.0.0"
   },
   "overrides": {
     "readdir-glob": "4.0.0",

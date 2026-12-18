@@ -680,26 +680,6 @@ $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault(); const err = $('#lerr'); err.classList.add('hidden');
   try { await post('/api/login', { username: $('#lu').value, password: $('#lp').value }); startApp(await get('/api/me')); } catch (er) { err.textContent = er.message; err.classList.remove('hidden'); }
 });
-$('#forgot').addEventListener('click', e => {
-  e.preventDefault(); let step = 1;
-  modal('Forgot password', `<div id="fg1" class="muted">A 6-digit OTP will be sent by SMS to the owner's registered mobile number.</div>
-    <div id="fg2" class="hidden"><div class="muted small" id="fgmsg" style="margin-bottom:10px"></div>
-    <div class="f"><label>OTP</label><input id="fo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
-    <div class="f"><label>New password <span class="opt">(min 6 characters)</span></label><input id="fn" type="password" autocomplete="new-password"></div></div>`, {
-    buttons: [{ text: 'Send OTP', cls: 'acc', onClick: async m => {
-      const btn = m.el.querySelector('.modal-f button');
-      if (step === 1) {
-        const r = await post('/api/forgot/request');
-        $('#fg1', m.el).classList.add('hidden'); $('#fg2', m.el).classList.remove('hidden');
-        $('#fgmsg', m.el).textContent = r.sent ? `OTP sent to ${r.phone}. It is valid for 10 minutes.` : 'SMS could not be sent. Check the SMS setup on the server (see DEPLOY.md).';
-        btn.textContent = 'Change Password'; step = 2;
-      } else {
-        await post('/api/forgot/reset', { otp: m.q('#fo').value.trim(), password: m.q('#fn').value });
-        m.close(); toast('Password changed. Please login.', 'ok');
-      }
-    } }]
-  });
-});
 $('#logout').onclick = async () => { await post('/api/logout'); location.hash = ''; showLogin(); };
 $('#nav').addEventListener('click', e => { if (e.target.closest('a[href="#/complaints"]')) CF = {}; });
 $('#burger').onclick = () => $('#side').classList.toggle('open');
