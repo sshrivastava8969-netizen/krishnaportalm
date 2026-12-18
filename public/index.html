@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krishna Enterprise - Service Portal</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="hidden">
+  <form class="login-card" id="loginForm">
+    <div class="logo"><img class="logo-image" src="/logo.png" alt=""></div>
+    <h1 style="text-align:center">Krishna Enterprise</h1>
+    <p class="muted" style="text-align:center;margin:4px 0 20px">TTK Prestige Service Center Portal</p>
+    <div class="f"><label>Username</label><input id="lu" autocomplete="username" required></div>
+    <div class="f"><label>Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
+    <div id="lerr" class="errbox hidden" style="margin-bottom:12px"></div>
+    <button class="btn lg" style="width:100%">Login</button>
+    <div style="text-align:center;margin-top:14px"><a href="#" id="forgot" class="small">Forgot password?</a></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div class="topbar"><button id="burger" aria-label="Menu">☰</button><img class="topbar-logo" src="/logo.png" alt=""><span>Krishna Enterprise</span></div>
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo"><img class="logo-image" src="/logo.png" alt=""></div><div class="name" id="bizName">Krishna Enterprise</div><div class="tag">Service Center Portal</div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot"><span id="who" class="small"></span><button class="btn sec sm" id="logout">Logout</button></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script src="/vendor/chart.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
